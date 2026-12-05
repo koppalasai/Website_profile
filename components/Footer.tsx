@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowUpRight, Share2 } from "lucide-react";
 import { COMPANY_CONFIG } from "@/data/company";
 import { KlyvaLogo } from "./KlyvaLogo";
+import { Reveal } from "./motion";
 
 interface FooterProps {
   onOpenShare: () => void;
@@ -13,14 +14,15 @@ const FOOTER_NAV = [
   { label: "Home", href: "#home" },
   { label: "Projects", href: "#projects" },
   { label: "Capabilities", href: "#capabilities" },
+  { label: "Pricing", href: "#pricing" },
   { label: "Contact", href: "#contact" },
 ];
 
 export function Footer({ onOpenShare }: FooterProps) {
   return (
-    <footer className="border-t border-slate-200/80 bg-white">
+    <footer className="border-t border-slate-200/80 bg-[#fafbfc]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+        <Reveal y={16} className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
           <div>
             <KlyvaLogo showPositioning size="footer" />
             <p className="mt-3 max-w-sm text-sm text-slate-600">
@@ -50,9 +52,13 @@ export function Footer({ onOpenShare }: FooterProps) {
               Share Portfolio
             </button>
           </nav>
-        </div>
+        </Reveal>
 
-        <div className="mt-10 flex flex-col justify-between gap-4 border-t border-slate-100 pt-7 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <Reveal
+          delay={0.1}
+          y={12}
+          className="mt-10 flex flex-col justify-between gap-4 border-t border-slate-100 pt-7 text-xs text-slate-500 sm:flex-row sm:items-center"
+        >
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>
               &copy; 2026 {COMPANY_CONFIG.name}. All rights reserved.
@@ -81,7 +87,7 @@ export function Footer({ onOpenShare }: FooterProps) {
               </a>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </footer>
   );

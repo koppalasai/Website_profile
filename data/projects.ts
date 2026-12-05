@@ -1,3 +1,19 @@
+export type ProjectPlanId =
+  | "starter"
+  | "essential"
+  | "business"
+  | "professional"
+  | "premium"
+  | "ecommerce";
+
+export interface ProjectPricingTier {
+  planId: ProjectPlanId;
+  planName: string;
+  monthlyFee: string;
+  commitmentTotal: string;
+  rationale: string;
+}
+
 export interface ClientProject {
   id: string;
   number: string;
@@ -13,6 +29,12 @@ export interface ClientProject {
   mobileImage: string;
   accentHex: string;
   featured?: boolean;
+  pricingTier: ProjectPricingTier;
+  heroSpotlight?: {
+    titleLine1: string;
+    titleLine2: string;
+    description: string;
+  };
   scope: string[];
   siteObservations: {
     brandFocus: string;
@@ -44,6 +66,20 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     mobileImage: "/projects/sri-dhuthi-mobile.png",
     accentHex: "#1D4ED8",
     featured: true,
+    pricingTier: {
+      planId: "professional",
+      planName: "Professional Plan",
+      monthlyFee: "₹10,000",
+      commitmentTotal: "₹1,80,000",
+      rationale:
+        "B2B corporate presence with filterable product catalog, per-product quote workflows & conversion-ready enquiry flows.",
+    },
+    heroSpotlight: {
+      titleLine1: "Sri Dhuthi Enterprises.",
+      titleLine2: "Nature & Nutrition.",
+      description:
+        "A corporate B2B website for 100% natural dehydrated food powders — engineered with a filterable product catalog, quote workflows, and global export credibility.",
+    },
     scope: [
       "Corporate Brand Website",
       "Filterable Product Catalog (Powders & Flakes)",
@@ -69,16 +105,30 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     name: "D'Luxus Interiors",
     category: "Interior Design / Luxury Interiors",
     industryLabel: "Interior Design",
-    tagline: "Luxury Kitchens & Wardrobes, Designed Around You.",
+    tagline: "Customized Sliding Door Wardrobes & Modular Kitchens.",
     shortDescription:
-      "A premium interior design website focused on presenting interior projects, services, visual aesthetics, and the brand experience.",
-    liveUrl: "https://dluxus-blond.vercel.app/",
-    displayUrl: "dluxus-blond.vercel.app",
-    desktopImage: "/projects/dluxus-desktop.png",
-    secondaryDesktopImage: "/projects/dluxus-desktop-2.png",
-    mobileImage: "/projects/dluxus-mobile.png",
+      "A premium interior design website focused on presenting bespoke modular kitchens, customized sliding door wardrobes, studio collections, and co-creation consultations.",
+    liveUrl: "https://dluxus.vercel.app/",
+    displayUrl: "dluxus.vercel.app",
+    desktopImage: "/projects/dluxus-v2-desktop.png",
+    secondaryDesktopImage: "/projects/dluxus-v2-desktop-2.png",
+    mobileImage: "/projects/dluxus-v2-mobile.png",
     accentHex: "#B5C900",
     featured: true,
+    pricingTier: {
+      planId: "business",
+      planName: "Business Plan",
+      monthlyFee: "₹7,000",
+      commitmentTotal: "₹1,26,000",
+      rationale:
+        "Custom interior studio UI/UX, bespoke collection galleries, brand partners showcase & multi-step consultation flow.",
+    },
+    heroSpotlight: {
+      titleLine1: "D'Luxus Interiors.",
+      titleLine2: "Kitchens & Wardrobes.",
+      description:
+        "A premium interior design platform for Visakhapatnam's Co-Creation Studio — showcasing bespoke modular collections, customized sliding wardrobes, and consultation booking.",
+    },
     scope: [
       "Luxury Interior Brand Experience",
       "Multi-Step Studio Consultation Flow",
@@ -87,15 +137,15 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     ],
     siteObservations: {
       brandFocus:
-        "Architectural joinery, factory-precision modular kitchens, and German sliding wardrobes studio in Visakhapatnam (Madhurawada Experience Studio).",
+        "Bespoke modular kitchens, customized sliding door wardrobes, pivot doors, and German-grade architectural joinery with 40+ live displays at Madhurawada, Visakhapatnam.",
       keySections: [
-        "Split editorial hero pairing full-bleed interior photography with a two-step consultation booking form",
+        "Split editorial hero featuring customized sliding wardrobe messaging, interactive studio guide, and a two-step consultation form",
         "Bespoke Collections showcase covering Island & Parallel Kitchens, Walk-In Dressing Suites, and Smoked Glass Suites",
-        "Structured Interior Design Expertise & Integrated Product Solutions breakdown",
-        "Step-by-step DLUXUS Interior Journey from Discovery to Installation & Handover",
+        "Joinery Specializations & Standards alongside World-Class Brand Partners (Blum, Hafele & Hettich)",
+        "The Dluxus Design & Delivery Process from Initial Consultation and 3D Space Planning to Factory Manufacturing and Handover",
       ],
       userExperience:
-        "Deep architectural charcoal and crisp off-white contrast with high-visibility consultation CTAs, sticky mobile consultation bar, and structured product navigation.",
+        "Deep architectural charcoal and crisp off-white contrast with high-visibility co-creation CTAs, sticky mobile consultation bar, and structured product navigation.",
     },
   },
   {
@@ -114,6 +164,20 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     mobileImage: "/projects/trupthi-mobile.png",
     accentHex: "#2F6B3B",
     featured: true,
+    pricingTier: {
+      planId: "essential",
+      planName: "Essential Plan",
+      monthlyFee: "₹5,000",
+      commitmentTotal: "₹90,000",
+      rationale:
+        "Custom restaurant brand experience featuring Telugu & English storytelling, ingredient grid & menu discovery.",
+    },
+    heroSpotlight: {
+      titleLine1: "TRUPTHI Dining.",
+      titleLine2: "Pure Telugu Cuisine.",
+      description:
+        "A bilingual Telugu & English hospitality experience celebrating traditional vegetarian cuisine, A2 bilona desi cow ghee, clay-pot cooking, and banana-leaf feasts.",
+    },
     scope: [
       "Bilingual Telugu & English Hospitality UI",
       "Brand Intro & Cultural Storytelling",
@@ -149,6 +213,14 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     mobileImage: "/projects/roastery-mobile.png",
     accentHex: "#7A1C1C",
     featured: false,
+    pricingTier: {
+      planId: "ecommerce",
+      planName: "E-Commerce Plan",
+      monthlyFee: "₹20,000",
+      commitmentTotal: "₹3,60,000",
+      rationale:
+        "Direct-to-consumer coffee storefront featuring product catalogue, shopping cart & pan-India shipping workflow.",
+    },
     scope: [
       "Hospitality & D2C Storefront",
       "Cafe Locations & Menu Discovery",
@@ -184,6 +256,14 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     mobileImage: "/projects/arhomes-mobile.png",
     accentHex: "#0F4C81",
     featured: false,
+    pricingTier: {
+      planId: "premium",
+      planName: "Premium Plan",
+      monthlyFee: "₹15,000",
+      commitmentTotal: "₹2,70,000",
+      rationale:
+        "Multi-community residential portal featuring ongoing/completed portfolios, EMI calculator tool & NRI inquiry portal.",
+    },
     scope: [
       "Real Estate Brand & Project Showcase",
       "Ongoing & Completed Property Portfolios",
@@ -219,6 +299,14 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     mobileImage: "/projects/bontruein-mobile.png",
     accentHex: "#3D2B1F",
     featured: false,
+    pricingTier: {
+      planId: "ecommerce",
+      planName: "E-Commerce Plan",
+      monthlyFee: "₹20,000",
+      commitmentTotal: "₹3,60,000",
+      rationale:
+        "Luxury furniture online store featuring collection navigation, live product search, wishlist & slide-over cart.",
+    },
     scope: [
       "Luxury Furniture E-commerce UI",
       "Collection & Room Category Browsing",
@@ -254,6 +342,14 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     mobileImage: "/projects/avanthi-mobile.png",
     accentHex: "#7C1119",
     featured: false,
+    pricingTier: {
+      planId: "premium",
+      planName: "Premium Plan",
+      monthlyFee: "₹15,000",
+      commitmentTotal: "₹2,70,000",
+      rationale:
+        "Multi-section institutional academic portal with exam cell circulars, downloadable PDFs, departments & disclosures.",
+    },
     scope: [
       "Institutional Academic Website",
       "Official Exam Notifications & PDFs",

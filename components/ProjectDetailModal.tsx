@@ -82,6 +82,9 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                   <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
                     {project.category}
                   </span>
+                  <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-blue-700">
+                    {project.pricingTier.planName} • {project.pricingTier.monthlyFee}/mo
+                  </span>
                 </div>
                 <h3
                   id="project-modal-title"
@@ -218,6 +221,31 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                         {item}
                       </span>
                     ))}
+                  </div>
+
+                  <div className="mt-5 rounded-2xl border border-blue-100 bg-blue-50/50 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[10.5px] font-bold tracking-wider text-blue-700 uppercase">
+                        Equivalent KLYVA Maintenance Plan
+                      </span>
+                      <span className="font-mono text-xs font-bold text-[#0b1220]">
+                        {project.pricingTier.monthlyFee}/mo • ₹0 Upfront Dev*
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
+                      <strong className="text-[#0b1220]">
+                        {project.pricingTier.planName}
+                      </strong>{" "}
+                      (18-month commitment: {project.pricingTier.commitmentTotal}) —{" "}
+                      {project.pricingTier.rationale}
+                    </p>
+                    <a
+                      href="#pricing"
+                      onClick={onClose}
+                      className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
+                    >
+                      Compare All Maintenance Plans &amp; Commercial Terms →
+                    </a>
                   </div>
                 </div>
 

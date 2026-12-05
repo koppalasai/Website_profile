@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
@@ -8,14 +8,32 @@ import { ProjectShowcase } from "./ProjectShowcase";
 import { CapabilitySection } from "./CapabilitySection";
 import { IndustrySection } from "./IndustrySection";
 import { ProcessSection } from "./ProcessSection";
+import { PricingSection } from "./PricingSection";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
 import { FloatingContactAction } from "./FloatingContactAction";
 import { SharePortfolioModal } from "./SharePortfolioModal";
+import { PageTransition, ParticleMorphIntro, ScrollProgress } from "./motion";
+import type { PricingPlan } from "@/data/pricing";
 
 export function PortfolioShell() {
   const [shareOpen, setShareOpen] = useState(false);
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [introComplete, setIntroComplete] = useState(false);
+  const [selectedPlanOption, setSelectedPlanOption] = useState(
+    "Business Website (₹7,000/mo • 18-Mo Maintenance)"
+  );
+
+  const handleSelectPlanForQuote = useCallback((plan: PricingPlan) => {
+    setSelectedPlanOption(
+      `${plan.name} (${plan.monthlyFee}/mo • 18-Mo Maintenance)`
+    );
+  }, []);
+
+  const handleIntroComplete = useCallback(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    setIntroComplete(true);
+  }, []);
 
   useEffect(() => {
     if ("scrollRestoration" in window.history) {
@@ -54,7 +72,6 @@ export function PortfolioShell() {
     const href = anchor.getAttribute("href");
     if (!href || href === "#") return;
 
-    // If clicking a link to an additional project (#project-...), ensure it's expanded first
     if (href.startsWith("#project-") && !document.querySelector(href)) {
       e.preventDefault();
       setShowAllProjects(true);
@@ -79,26 +96,38 @@ export function PortfolioShell() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen flex-col" onClick={handleRootClick}>
-        <Navbar onOpenShare={() => setShareOpen(true)} />
-        <main className="flex-1">
-          <HeroSection onOpenShare={() => setShareOpen(true)} />
-          <ProjectShowcase
-            showAll={showAllProjects}
-            onToggleShowAll={setShowAllProjects}
+      <ParticleMorphIntro onComplete={handleIntroComplete} />
+      <ScrollProgress />
+      <PageTransition className="flex min-h-screen flex-col">
+        <div className="flex min-h-screen flex-col" onClick={handleRootClick}>
+          <Navbar onOpenShare={() => setShareOpen(true)} />
+          <main className="flex-1">
+            <HeroSection
+              onOpenShare={() => setShareOpen(true)}
+              introReady={introComplete}
+            />
+            <ProjectShowcase
+              showAll={showAllProjects}
+              onToggleShowAll={setShowAllProjects}
+            />
+            <CapabilitySection />
+            <IndustrySection />
+            <ProcessSection />
+            <PricingSection onSelectPlanForQuote={handleSelectPlanForQuote} />
+            <ContactSection
+              onOpenShare={() => setShareOpen(true)}
+              projectType={selectedPlanOption}
+              onProjectTypeChange={setSelectedPlanOption}
+            />
+          </main>
+          <Footer onOpenShare={() => setShareOpen(true)} />
+          <FloatingContactAction onOpenShare={() => setShareOpen(true)} />
+          <SharePortfolioModal
+            isOpen={shareOpen}
+            onClose={() => setShareOpen(false)}
           />
-          <CapabilitySection />
-          <IndustrySection />
-          <ProcessSection />
-          <ContactSection onOpenShare={() => setShareOpen(true)} />
-        </main>
-        <Footer onOpenShare={() => setShareOpen(true)} />
-        <FloatingContactAction onOpenShare={() => setShareOpen(true)} />
-        <SharePortfolioModal
-          isOpen={shareOpen}
-          onClose={() => setShareOpen(false)}
-        />
-      </div>
+        </div>
+      </PageTransition>
     </MotionConfig>
   );
 }
