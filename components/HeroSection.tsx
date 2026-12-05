@@ -18,8 +18,9 @@ const SHORT_TAB_LABELS: Record<string, string> = {
 };
 
 export function HeroSection({ onOpenShare }: HeroSectionProps) {
+  const heroProjects = CLIENT_PROJECTS.filter((p) => p.featured !== false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeProject = CLIENT_PROJECTS[activeIndex];
+  const activeProject = heroProjects[activeIndex] ?? heroProjects[0];
 
   return (
     <section
@@ -182,7 +183,7 @@ export function HeroSection({ onOpenShare }: HeroSectionProps) {
                 role="tablist"
                 aria-label="Preview completed client websites"
               >
-                {CLIENT_PROJECTS.map((project, idx) => {
+                {heroProjects.map((project, idx) => {
                   const isActive = idx === activeIndex;
                   return (
                     <button
@@ -191,7 +192,7 @@ export function HeroSection({ onOpenShare }: HeroSectionProps) {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveIndex(idx)}
-                      className={`inline-flex items-center justify-center gap-1.5 rounded-full px-2.5 py-2 text-[11px] font-semibold transition sm:px-3.5 sm:py-1.5 sm:text-xs ${
+                      className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[11px] font-semibold transition sm:px-3.5 sm:py-1.5 sm:text-xs ${
                         isActive
                           ? "bg-[#0b1220] text-white shadow-xs"
                           : "text-slate-600 hover:text-[#0b1220]"
@@ -213,7 +214,7 @@ export function HeroSection({ onOpenShare }: HeroSectionProps) {
                 href={activeProject.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center justify-between gap-2 rounded-full border border-slate-200 bg-white px-4 text-xs font-semibold text-blue-600 transition hover:border-blue-200 hover:bg-blue-50/50 sm:justify-center"
+                className="inline-flex min-h-10 shrink-0 items-center justify-between gap-2 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 text-xs font-semibold text-blue-600 transition hover:border-blue-200 hover:bg-blue-50/50 sm:justify-center"
               >
                 <span className="truncate sm:hidden">
                   Visit {activeProject.name}

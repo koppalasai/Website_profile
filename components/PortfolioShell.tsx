@@ -15,6 +15,7 @@ import { SharePortfolioModal } from "./SharePortfolioModal";
 
 export function PortfolioShell() {
   const [shareOpen, setShareOpen] = useState(false);
+  const [showAllProjects, setShowAllProjects] = useState(false);
 
   useEffect(() => {
     if ("scrollRestoration" in window.history) {
@@ -53,6 +54,18 @@ export function PortfolioShell() {
     const href = anchor.getAttribute("href");
     if (!href || href === "#") return;
 
+    // If clicking a link to an additional project (#project-...), ensure it's expanded first
+    if (href.startsWith("#project-") && !document.querySelector(href)) {
+      e.preventDefault();
+      setShowAllProjects(true);
+      window.setTimeout(() => {
+        document
+          .querySelector(href)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 140);
+      return;
+    }
+
     const target = document.querySelector(href);
     if (!target) return;
 
@@ -70,7 +83,10 @@ export function PortfolioShell() {
         <Navbar onOpenShare={() => setShareOpen(true)} />
         <main className="flex-1">
           <HeroSection onOpenShare={() => setShareOpen(true)} />
-          <ProjectShowcase />
+          <ProjectShowcase
+            showAll={showAllProjects}
+            onToggleShowAll={setShowAllProjects}
+          />
           <CapabilitySection />
           <IndustrySection />
           <ProcessSection />

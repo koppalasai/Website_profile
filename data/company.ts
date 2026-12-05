@@ -148,7 +148,9 @@ export const INDUSTRIES: IndustryItem[] = [
     name: "Retail & E-commerce",
     description:
       "Structured product discovery, responsive storefronts, and friction-free inquiry or checkout experiences.",
-    status: "capability",
+    portfolioProjectId: "bontrue",
+    portfolioProjectLabel: "Project 06 — BONTRUE",
+    status: "portfolio",
   },
   {
     id: "healthcare",
@@ -161,8 +163,10 @@ export const INDUSTRIES: IndustryItem[] = [
     id: "education",
     name: "Education",
     description:
-      "Clear academic portals, course discovery interfaces, and mobile-accessible learning experiences.",
-    status: "capability",
+      "Clear academic portals, exam notification bulletins, and mobile-accessible institutional experiences.",
+    portfolioProjectId: "avanthi-academy",
+    portfolioProjectLabel: "Project 07 — Avanthi's Academy (ARTA)",
+    status: "portfolio",
   },
 ];
 

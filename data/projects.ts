@@ -12,6 +12,7 @@ export interface ClientProject {
   secondaryDesktopImage: string;
   mobileImage: string;
   accentHex: string;
+  featured?: boolean;
   scope: string[];
   siteObservations: {
     brandFocus: string;
@@ -23,6 +24,8 @@ export interface ClientProject {
 /**
  * Add new client projects to this array to expand the portfolio
  * without modifying any layout or showcase components.
+ * Projects marked `featured: true` (or the first 3) appear immediately;
+ * remaining projects are revealed smoothly via "Show More Projects".
  */
 export const CLIENT_PROJECTS: ClientProject[] = [
   {
@@ -40,6 +43,7 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     secondaryDesktopImage: "/projects/sri-dhuthi-desktop-2.png",
     mobileImage: "/projects/sri-dhuthi-mobile.png",
     accentHex: "#1D4ED8",
+    featured: true,
     scope: [
       "Corporate Brand Website",
       "Filterable Product Catalog (Powders & Flakes)",
@@ -74,6 +78,7 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     secondaryDesktopImage: "/projects/dluxus-desktop-2.png",
     mobileImage: "/projects/dluxus-mobile.png",
     accentHex: "#B5C900",
+    featured: true,
     scope: [
       "Luxury Interior Brand Experience",
       "Multi-Step Studio Consultation Flow",
@@ -108,6 +113,7 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     secondaryDesktopImage: "/projects/trupthi-desktop-2.png",
     mobileImage: "/projects/trupthi-mobile.png",
     accentHex: "#2F6B3B",
+    featured: true,
     scope: [
       "Bilingual Telugu & English Hospitality UI",
       "Brand Intro & Cultural Storytelling",
@@ -125,6 +131,146 @@ export const CLIENT_PROJECTS: ClientProject[] = [
       ],
       userExperience:
         "Warm ivory and deep botanical green aesthetic that balances authentic Telugu cultural script with effortless menu discovery on desktop and mobile.",
+    },
+  },
+  {
+    id: "roastery-coffee-house",
+    number: "04",
+    name: "Roastery Coffee House",
+    category: "Specialty Coffee / Hospitality & E-commerce",
+    industryLabel: "Specialty Coffee",
+    tagline: "Experience Modern Indian Speciality Coffee.",
+    shortDescription:
+      "A rich hospitality and direct-to-consumer storefront showcasing Indian specialty coffee blends, café locations, ritual memberships, and home-brewing guides.",
+    liveUrl: "https://roastery-coffee-house.vercel.app/",
+    displayUrl: "roastery-coffee-house.vercel.app",
+    desktopImage: "/projects/roastery-desktop.png",
+    secondaryDesktopImage: "/projects/roastery-desktop-2.png",
+    mobileImage: "/projects/roastery-mobile.png",
+    accentHex: "#7A1C1C",
+    featured: false,
+    scope: [
+      "Hospitality & D2C Storefront",
+      "Cafe Locations & Menu Discovery",
+      "Ritual Membership & Brew Guides",
+      "Cart & Pan-India Shipping Flow",
+    ],
+    siteObservations: {
+      brandFocus:
+        "Modern Indian specialty coffee roaster and café brand serving fresh brews across Indian cafés and shipping roasted beans nationwide for home brewing.",
+      keySections: [
+        "Editorial hero banner featuring Ritual Membership, Brew Guide, and online coffee storefront navigation",
+        "Why Roastery brand pillars highlighting signature coffees, warm café architecture, and 80+ scored beans",
+        "Our Cafés discovery band, Featured In press section, and full Roastery Cafe Menu access",
+        "Shopping cart header integration with mobile slide-out navigation and WhatsApp support",
+      ],
+      userExperience:
+        "Warm roasted-crimson and cream palette pairing inviting hospitality photography with crisp e-commerce navigation across desktop and mobile.",
+    },
+  },
+  {
+    id: "ar-homes",
+    number: "05",
+    name: "AR Homes",
+    category: "Real Estate / Luxury Residential",
+    industryLabel: "Real Estate",
+    tagline: "Where Living Finds Its True Balance.",
+    shortDescription:
+      "An architectural real estate showcase presenting luxury apartments in Hyderabad, premium villas in Vijayawada, completed towers, and homeowner stories.",
+    liveUrl: "https://arhomes-sage.vercel.app/",
+    displayUrl: "arhomes-sage.vercel.app",
+    desktopImage: "/projects/arhomes-desktop.png",
+    secondaryDesktopImage: "/projects/arhomes-desktop-2.png",
+    mobileImage: "/projects/arhomes-mobile.png",
+    accentHex: "#0F4C81",
+    featured: false,
+    scope: [
+      "Real Estate Brand & Project Showcase",
+      "Ongoing & Completed Property Portfolios",
+      "Site Visit & Enquiry Workflows",
+      "EMI Calculator & NRI Corner",
+    ],
+    siteObservations: {
+      brandFocus:
+        "Residential developer building luxury 2, 3 & 4 BHK apartments in Kollur, Hyderabad and premium villas in Vijayawada.",
+      keySections: [
+        "Full-bleed architectural hero carousel featuring AR Homes Altura, Rise, and Signature Villas with regulatory details",
+        "Why AR Homes overview paired with completed residential communities (VR Towers, Lotus, AR Towers, Jasmine, Sai Residency)",
+        "Homeowner testimonials, site visit booking CTAs, and dedicated EMI Calculator & NRI Corner tools",
+        "Persistent Enquiry Now drawer, direct call, and WhatsApp lead capture across viewports",
+      ],
+      userExperience:
+        "Deep architectural blue and serene daylight visual system built to inspire buyer trust and make project exploration effortless on mobile and desktop.",
+    },
+  },
+  {
+    id: "bontrue",
+    number: "06",
+    name: "BONTRUE",
+    category: "Luxury Furniture / Retail & E-commerce",
+    industryLabel: "Retail & E-commerce",
+    tagline: "Furniture Redefining Spaces.",
+    shortDescription:
+      "A modern luxury furniture e-commerce storefront showcasing curated living, dining, and bedroom collections with search, wishlist, and store locator flows.",
+    liveUrl: "https://bontruein.vercel.app/",
+    displayUrl: "bontruein.vercel.app",
+    desktopImage: "/projects/bontruein-desktop.png",
+    secondaryDesktopImage: "/projects/bontruein-desktop-2.png",
+    mobileImage: "/projects/bontruein-mobile.png",
+    accentHex: "#3D2B1F",
+    featured: false,
+    scope: [
+      "Luxury Furniture E-commerce UI",
+      "Collection & Room Category Browsing",
+      "Search, Wishlist & Shopping Cart",
+      "BonCare Warranty & Store Locator",
+    ],
+    siteObservations: {
+      brandFocus:
+        "Hyderabad-based premium and luxury furniture store offering curated sofas, dining tables, beds, and end-to-end pre and post-sales care.",
+      keySections: [
+        "Minimal editorial header with mega-menu, live search suggestions, wishlist, store locator, and slide-over shopping cart",
+        "Shop By Collection icon strip spanning Sofas, Dining Tables, Beds, Coffee Tables, and Lounge Chairs",
+        "Room lifestyle showcases (Living, Dining, Bedroom) and featured product cards with transparent pricing",
+        "Essence of Bontrue and BonCare service assurances highlighting warranty and on-demand support",
+      ],
+      userExperience:
+        "Gallery-like neutral canvas that lets luxury furniture photography and clean product typography shine on both wide screens and mobile devices.",
+    },
+  },
+  {
+    id: "avanthi-academy",
+    number: "07",
+    name: "Avanthi's Research & Technological Academy",
+    category: "Education / Engineering & Management Academy",
+    industryLabel: "Education",
+    tagline: "Engineering Excellence. Research with Purpose. Education for Impact.",
+    shortDescription:
+      "An institutional academic portal presenting AICTE-approved engineering and management programs, official exam circulars, campus disclosures, and admissions.",
+    liveUrl: "https://avanthi-sand.vercel.app/",
+    displayUrl: "avanthi-sand.vercel.app",
+    desktopImage: "/projects/avanthi-desktop.png",
+    secondaryDesktopImage: "/projects/avanthi-desktop-2.png",
+    mobileImage: "/projects/avanthi-mobile.png",
+    accentHex: "#7C1119",
+    featured: false,
+    scope: [
+      "Institutional Academic Website",
+      "Official Exam Notifications & PDFs",
+      "Departments, Research & IQAC Portals",
+      "Admissions & Mandatory Disclosures",
+    ],
+    siteObservations: {
+      brandFocus:
+        "Avanthi's Research & Technological Academy (ARTA), Bhogapuram, Vizianagaram — AICTE-approved and JNTU-GV affiliated engineering & management academy established in 2008.",
+      keySections: [
+        "Structured academic header with quick Admissions, Fee Payment, Exam Updates, Grievance Cell, and Mandatory Disclosures links",
+        "Hero showcasing campus engineering prototypes, AICTE/JNTU-GV/AISHE credentials, and direct Explore Academics & Admissions Enquiry CTAs",
+        "Official Notifications & Exam Cell bulletin with downloadable timetable circulars and priority notices",
+        "Evidence-backed institutional overview detailing campus acreage, library repository, industry MoUs, and transport fleet",
+      ],
+      userExperience:
+        "Authoritative maroon-and-ivory academic design engineered for rapid notice access by students, parents, and prospective applicants on mobile.",
     },
   },
 ];
