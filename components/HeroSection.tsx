@@ -60,8 +60,8 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-8 pb-12 sm:px-6 sm:pt-10 sm:pb-16 lg:px-8 lg:pt-12 lg:pb-18">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10 xl:gap-12">
+      <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-14 lg:px-8 lg:pt-10 lg:pb-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-10 xl:gap-12">
           {/* Preserved Primary Brand Headline & Copy Column */}
           <div className="flex flex-col justify-between lg:col-span-6 xl:col-span-5">
             <div className="flex flex-1 flex-col justify-center">
@@ -91,7 +91,7 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
                   exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
                   transition={{ duration: 0.28, ease: MOTION_EASE }}
                 >
-                  <h1 className="mt-5 text-[1.95rem] leading-[1.12] font-bold tracking-[-0.03em] text-[#0b1220] sm:text-[2.6rem] lg:text-[2.55rem] xl:text-[2.95rem]">
+                  <h1 className="mt-5 text-[1.85rem] leading-[1.12] font-bold tracking-[-0.03em] text-[#0b1220] sm:text-[2.4rem] lg:text-[2.25rem] xl:text-[2.6rem]">
                     <span className="block">
                       {activeProject.heroSpotlight?.titleLine1 ?? "Digital Experiences."}
                     </span>
