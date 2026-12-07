@@ -83,31 +83,30 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
                 </span>
               </Reveal>
 
-              <h1 className="mt-5 text-[1.95rem] leading-[1.12] font-bold tracking-[-0.03em] text-[#0b1220] sm:text-[2.6rem] lg:text-[2.55rem] xl:text-[2.95rem]">
-                <span className="block">
-                  <TextReveal
-                    text="Digital Experiences."
-                    mode="words"
-                    trigger="mount"
-                    delay={0.08}
-                  />
-                </span>
-                <span className="block">
-                  <TextReveal
-                    text="Built With Purpose."
-                    mode="words"
-                    trigger="mount"
-                    delay={0.18}
-                    wordClassName="text-klyva-gradient"
-                  />
-                </span>
-              </h1>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeProject.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.28, ease: MOTION_EASE }}
+                >
+                  <h1 className="mt-5 text-[1.95rem] leading-[1.12] font-bold tracking-[-0.03em] text-[#0b1220] sm:text-[2.6rem] lg:text-[2.55rem] xl:text-[2.95rem]">
+                    <span className="block">
+                      {activeProject.heroSpotlight?.titleLine1 ?? "Digital Experiences."}
+                    </span>
+                    <span className="block">
+                      <span className="text-klyva-gradient">
+                        {activeProject.heroSpotlight?.titleLine2 ?? "Built With Purpose."}
+                      </span>
+                    </span>
+                  </h1>
 
-              <Reveal trigger="mount" delay={0.24} y={12}>
-                <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-slate-600 sm:text-[17px]">
-                  {COMPANY_CONFIG.heroSubheadline}
-                </p>
-              </Reveal>
+                  <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-slate-600 sm:text-[17px]">
+                    {activeProject.heroSpotlight?.description ?? COMPANY_CONFIG.heroSubheadline}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
 
               {/* Preserved Primary & Secondary CTAs */}
               <Reveal
